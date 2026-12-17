@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Matkul;
 
 class MatkulController extends Controller
 {
@@ -11,7 +12,9 @@ class MatkulController extends Controller
      */
     public function index()
     {
-        //
+        $matkul = Matkul::all();
+
+        return view('matkul.index', ['matkul' => $matkul]);
     }
 
     /**
@@ -19,7 +22,7 @@ class MatkulController extends Controller
      */
     public function create()
     {
-        //
+        return view('matkul.create');
     }
 
     /**
@@ -27,7 +30,13 @@ class MatkulController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $data = $request->validate([
+            'nama_matkul' => 'required|string|max:100',
+        ]);
+
+        Matkul::create($data);
+
+        return redirect()->route('matkul.index');
     }
 
     /**
