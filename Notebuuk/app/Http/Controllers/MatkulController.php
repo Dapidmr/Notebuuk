@@ -50,17 +50,23 @@ class MatkulController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Matkul $matkul)
     {
-        //
+        return view('matkul.edit', ['matkul' => $matkul]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Matkul $matkul)
     {
-        //
+        $data = $request->validate([
+            'nama_matkul' => 'required|string|max:100',
+        ]);
+
+        $matkul->update($data);
+
+        return redirect()->route('matkul.index');
     }
 
     /**

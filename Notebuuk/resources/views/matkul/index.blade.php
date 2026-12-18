@@ -1,7 +1,10 @@
 <ul>
-    @forelse($matkul as $data)
-        <li>{{ $data->nama_matkul }}</li>
+    @forelse($matkul as $matkul)
+        <li>{{ $matkul->nama_matkul }}</li>
+        <a href="{{ route('matkul.edit', $matkul->id_mk) }}">Edit link</a>
     @empty
         <li>Tidak ada data</li>
     @endforelse
 </ul>
+
+
