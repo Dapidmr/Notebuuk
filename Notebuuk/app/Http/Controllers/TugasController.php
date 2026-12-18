@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Tugas;
+use App\Models\Matkul;
 
 class TugasController extends Controller
 {
@@ -11,7 +13,9 @@ class TugasController extends Controller
      */
     public function index()
     {
-        //
+        $tugas = Tugas::all();
+
+        return view('tugas.index', ['tugas' => $tugas]);
     }
 
     /**
@@ -19,7 +23,9 @@ class TugasController extends Controller
      */
     public function create()
     {
-        //
+        $matkul = Matkul::all(['id_mk', 'nama_matkul']);
+
+        return view('tugas.create', ['matkul' => $matkul]);
     }
 
     /**
@@ -27,7 +33,16 @@ class TugasController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $data = $request->validate([
+            'judul_tugas' => 'required|string|max:100',
+            'id_mk' => 'required|exists:matkul,id_mk',
+            'deskripsi' => 'nullable|string',
+            'deadline' => 'required|date'
+        ]);
+
+        Tugas::create($data);
+
+        return redirect()->route('tugas.index');
     }
 
     /**
