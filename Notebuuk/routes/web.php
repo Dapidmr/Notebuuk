@@ -9,4 +9,6 @@ Route::get('/', function () {
 });
 
 Route::resource('matkul', MatkulController::class);
-Route::resource('tugas', TugasController::class);
+Route::resource('tugas', TugasController::class)
+    ->parameters(['tugas' => 'tugas']);
+

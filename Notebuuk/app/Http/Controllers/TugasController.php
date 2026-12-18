@@ -56,17 +56,28 @@ class TugasController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Tugas $tugas)
     {
-        //
+        $matkul = Matkul::all(['id_mk', 'nama_matkul']);
+
+        return view('tugas.edit', ['tugas' => $tugas, 'matkul' => $matkul]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Tugas $tugas)
     {
-        //
+        $data = $request->validate([
+            'judul_tugas' => 'required|string|max:100',
+            'id_mk' => 'required|exists:matkul,id_mk',
+            'deskripsi' => 'nullable|string',
+            'deadline' => 'required|date'
+        ]);
+
+        $tugas->update($data);
+
+        return redirect()->route('tugas.index');
     }
 
     /**
