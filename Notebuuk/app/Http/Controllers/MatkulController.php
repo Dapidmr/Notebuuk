@@ -72,8 +72,15 @@ class MatkulController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Matkul $matkul)
     {
-        //
+        if($matkul->tugas()->exists()){
+            return redirect()->route('matkul.index')
+            ->with('error', 'Matkul masih memiliki tugas, hapus tugasnya dahulu');
+        }
+
+        $matkul->delete();
+
+        return redirect()->route('matkul.index');
     }
 }
